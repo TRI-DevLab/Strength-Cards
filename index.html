@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Strengths Deck — GAP Skills Module 1</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===== SVG Favicon ===== -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+
+</head>
+
+<body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Banner (Replaces alert/confirm) -->
+    <div id="toast-banner" role="status" aria-live="polite"
+        class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div
+            class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl border border-slate-700 dark:border-slate-300 flex items-center gap-3 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">Action completed.</span>
+        </div>
+    </div>
+
+    <!-- Top Application Header -->
+    <header
+        class="no-print sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Brand & Module Context -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white flex items-center justify-center font-mono font-bold text-lg shrink-0 shadow-sm">
+                        GAP
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                The Strengths Deck
+                            </h1>
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                Module 1 • Activity 4
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            Growth • Attitude • Purpose — Evidence-based strength discovery &amp; workshop toolkit
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Primary Mode & Action Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Interactive vs Print Layout Switcher -->
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700"
+                        role="tablist" aria-label="Workspace View">
+                        <button id="btn-mode-interactive" type="button" onclick="switchWorkspaceMode('interactive')"
+                            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
+                            Interactive Deck
+                        </button>
+                        <button id="btn-mode-print" type="button" onclick="switchWorkspaceMode('print')"
+                            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                            Print / Sheet Layout
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="openRandomDrawModal()"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Draw Card
+                    </button>
+
+                    <button type="button" onclick="openInstructionsModal()"
+                        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                        Instruction Sheet
+                    </button>
+
+                    <button type="button" onclick="toggleTestLogDrawer()"
+                        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                        <span>User Test Log</span>
+                        <span id="test-log-badge"
+                            class="px-1.5 py-0.2 rounded-full text-xs bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 font-mono">0</span>
+                    </button>
+
+                    <button type="button" onclick="toggleColorTheme()" aria-label="Toggle dark mode"
+                        class="p-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                        </svg>
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 1: INTERACTIVE WEB DECK MODE                                -->
+    <!-- ===================================================================== -->
+    <main id="interactive-workspace" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Category Filter Bar & Deck Stats -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div id="category-tabs" class="flex flex-wrap items-center gap-2" role="group"
+                aria-label="Filter cards by category">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                    Click any card to open &amp; flip in Focus Stage
+                </span>
+            </div>
+        </div>
+
+        <!-- Responsive 16-Card Grid -->
+        <section id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+            aria-label="Strength Cards">
+            <!-- Populated dynamically via JS -->
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE 2: PRINT-READY A4/LETTER SHEET LAYOUT                       -->
+    <!-- ===================================================================== -->
+    <section id="print-workspace" class="hidden flex-1 bg-slate-200/70 dark:bg-slate-900 py-8 px-4">
+        <!-- Print Toolbar (Hidden when window.print() runs) -->
+        <div
+            class="no-print max-w-4xl mx-auto mb-6 bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Print-Ready Sheets (5 Pages
+                    Total)</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                    Page 1 is your 1-Page Facilitator Instruction Sheet. Pages 2–5 contain all 16 cards in a 2×2
+                    cut-ready grid (4 cards per page).
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="window.print()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Print / Save as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Printable Pages Container -->
+        <div id="print-pages-container" class="max-w-4xl mx-auto space-y-8">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: RANDOM DRAW & 3D CARD FLIP FOCUS STAGE                       -->
+    <!-- ===================================================================== -->
+    <div id="draw-modal"
+        class="no-print fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="draw-modal-title">
+        <div class="w-full max-w-xl flex flex-col gap-4">
+            <!-- Modal Top Controls -->
+            <div class="flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <span id="draw-card-counter"
+                        class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">
+                        Card 01 / 16
+                    </span>
+                    <span class="text-xs text-slate-300 hidden sm:inline">Tap card to flip front / back</span>
+                </div>
+                <button type="button" onclick="closeRandomDrawModal()"
+                    class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition"
+                    aria-label="Close card stage">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 3D Flip Card Container -->
+            <div class="perspective-stage w-full h-[460px] sm:h-[440px]">
+                <div id="focus-flip-inner" class="flip-card-inner cursor-pointer" onclick="toggleFocusCardFlip()">
+                    <!-- FRONT FACE -->
+                    <div id="focus-card-front"
+                        class="flip-face bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- BACK FACE -->
+                    <div id="focus-card-back"
+                        class="flip-face flip-face-back bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tester Live Reflection Capture Box -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <div class="flex items-center justify-between mb-1.5">
+                    <label for="quick-reflection-input"
+                        class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Live Test Reflection (Optional)
+                    </label>
+                    <span id="reflection-saved-indicator"
+                        class="text-xs text-emerald-600 dark:text-emerald-400 font-medium opacity-0 transition-opacity">
+                        Saved to session
+                    </span>
+                </div>
+                <textarea id="quick-reflection-input" rows="2" oninput="saveCardReflection()"
+                    placeholder="Jot down the tester's real-life example for this card..."
+                    class="w-full text-sm rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <!-- Bottom Navigation & Shuffle Bar -->
+            <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="stepFocusCard(-1)"
+                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+                    ← Previous
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleFocusCardFlip()"
+                        class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-bold shadow transition">
+                        Flip Card
+                    </button>
+                    <button type="button" onclick="drawNextRandomCard()"
+                        class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow transition">
+                        Draw Random
+                    </button>
+                </div>
+
+                <button type="button" onclick="stepFocusCard(1)"
+                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: 1-PAGE FACILITATOR & PLAYER INSTRUCTION SHEET                -->
+    <!-- ===================================================================== -->
+    <div id="instructions-modal"
+        class="no-print fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto"
+        role="dialog" aria-modal="true" aria-labelledby="instructions-title">
+        <div
+            class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+            <div
+                class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+                <div>
+                    <span
+                        class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Deliverable
+                        Artifact • 1-Page Guide</span>
+                    <h2 id="instructions-title" class="text-lg font-extrabold text-slate-900 dark:text-white">How to Use
+                        The Strengths Deck</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="copyInstructionSheetText()"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition">
+                        Copy Text
+                    </button>
+                    <button type="button" onclick="closeInstructionsModal()"
+                        class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
+                        aria-label="Close instructions">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="instruction-sheet-body"
+                class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <!-- Populated cleanly from shared instruction content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER: USER TEST LOG & PORTFOLIO EVIDENCE EXPORTER                   -->
+    <!-- ===================================================================== -->
+    <div id="test-log-drawer" class="no-print fixed inset-0 z-40 hidden justify-end bg-slate-950/60 backdrop-blur-xs"
+        role="dialog" aria-modal="true" aria-labelledby="test-log-title">
+        <div
+            class="w-full max-w-lg bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+            <!-- Drawer Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <span
+                        class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Activity
+                        4 Requirement</span>
+                    <h2 id="test-log-title" class="text-lg font-extrabold text-slate-900 dark:text-white">User Test
+                        &amp; Revision Log</h2>
+                </div>
+                <button type="button" onclick="toggleTestLogDrawer()"
+                    class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                    aria-label="Close test log">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div
+                    class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200">
+                    <strong>Portfolio Checklist:</strong> Test the deck with at least <strong>2 people</strong>. Ask
+                    whether the definitions are clear and whether the prompts help them recall concrete, real-world
+                    examples—then log at least one revision.
+                </div>
+
+                <!-- Add New Test Session Form -->
+                <form id="test-session-form" onsubmit="handleAddTestSession(event)"
+                    class="space-y-3.5 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Record New
+                        Test Session</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="tester-name" class="block text-xs font-semibold mb-1">Tester Name / Role
+                                *</label>
+                            <input id="tester-name" type="text" required placeholder="e.g., Testimony (Peer Tester)"
+                                class="w-full text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                        <div>
+                            <label for="cards-tested" class="block text-xs font-semibold mb-1">Cards Drawn / Tested
+                                *</label>
+                            <input id="cards-tested" type="text" required
+                                placeholder="e.g., Diagnostic Patience, Lateral Thinking"
+                                class="w-full text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="tester-feedback" class="block text-xs font-semibold mb-1">Clarity &amp; Evidence
+                            Recall Feedback *</label>
+                        <textarea id="tester-feedback" rows="2" required
+                            placeholder="Did the explanation make sense? Did the prompt trigger a real story?"
+                            class="w-full text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="revision-action" class="block text-xs font-semibold mb-1">Revision Made /
+                            Planned</label>
+                        <input id="revision-action" type="text"
+                            placeholder="e.g., Simplified wording on Systems Thinking prompt"
+                            class="w-full text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                        + Save Test Session
+                    </button>
+                </form>
+
+                <!-- Saved Sessions List -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Logged
+                            Sessions</h3>
+                        <span id="tester-goal-status" class="text-xs font-semibold text-slate-500">0 / 2 Minimum
+                            Testers</span>
+                    </div>
+                    <div id="test-sessions-list" class="space-y-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawer Footer: Export Portfolio Evidence -->
+            <div
+                class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between gap-3">
+                <button type="button" onclick="copyFullPortfolioEvidence()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    Copy Test Log + Instruction Sheet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JavaScript Files ===== -->
+    <script src="script.js"></script>
+</body>
+
+</html>
