@@ -1007,3 +1007,4 @@ window.addEventListener('DOMContentLoaded', function initApp() {
     renderPrintSheets();
     updateTestLogBadges();
 });
+
